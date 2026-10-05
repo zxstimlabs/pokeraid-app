@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The first screen: the tab bar, with Odds first and Hands, the hand rankings, second. Each tab has the gear that opens
-/// Settings.
+/// The first screen: the tab bar, with Odds first, Hands, the hand rankings, second, and Pot, a game's buy-ins and payout,
+/// third. Each tab has the gear that opens Settings.
 struct HomeView: View {
     @State private var showsSettings = false
 
@@ -16,6 +16,12 @@ struct HomeView: View {
             Tab("Hands", systemImage: "suit.spade.fill") {
                 NavigationStack {
                     HandRankingsView()
+                        .settingsButton($showsSettings)
+                }
+            }
+            Tab("Pot", systemImage: "circle.dashed.inset.filled") {
+                NavigationStack {
+                    PotView()
                         .settingsButton($showsSettings)
                 }
             }

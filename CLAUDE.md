@@ -9,6 +9,7 @@ A poker helper app for iPhone, native in SwiftUI, scaffolded from `statemono-app
 - Swift 6 language mode, iOS 18 deployment target, iPhone only. The app target defaults to main-actor isolation with approachable concurrency; PokeraidKit doesn't, and marks CPU-heavy work `@concurrent`.
 - Colors come from `Theme` (`App/Theme/Theme.swift`). Each holds both themes (`Color(light:dark:)`), so views use `Theme` colors, never `.white` or `.black`.
 - Settings › Appearance sets the window's `overrideUserInterfaceStyle` (`appAppearance`), not `preferredColorScheme`: on iOS 18, going back to the system's appearance left an open sheet in the old one.
+- Numbers follow English conventions, like 1,450, whatever the iPhone's region: `RootView` sets the environment's locale to `Locale.english` for `Text`. Text fields don't take it from the environment, so give their format `.locale(.english)`, like `.chips` does for amounts in Pot.
 - Settings pages use `.settingsPage(_:)` for their title and Done button. `dismiss` inside a pushed page only goes back a page, so Done calls `closeSettings`.
 
 ## Working on the app

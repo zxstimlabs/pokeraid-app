@@ -6,7 +6,13 @@ The app is called PokerAid wherever people see its name: the home screen, the UI
 
 ## Status
 
-Early. Two tabs: Odds, where you choose a hand's cards street by street (pre-flop, flop, turn, river) and the number of opponents, and each street shows your chance of winning with advice to continue or fold, and Hands, the poker hand rankings from royal flush to high card, each with example cards. A gear in each tab opens Settings (Appearance: System, Light or Dark, and the version).
+Early. Three tabs:
+
+- Odds, where you choose a hand's cards street by street (pre-flop, flop, turn, river) and the number of opponents, and each street shows your chance of winning with advice to continue or fold.
+- Hands, the poker hand rankings from royal flush to high card, each with example cards.
+- Pot, a game's money: players' buy-ins and rebuys, their chips at the end, and the payout, what each takes from the pot and won or lost, with who pays whom to settle up if the money isn't in the pot. When the count doesn't match the buy-ins, as happens with chips lost or found, Even Out adds chips to players or takes them away until it does, by hand or split among the winners by how much each won. Amounts are plain values, with no currency. The game is kept between launches.
+
+A gear in each tab opens Settings (Appearance: System, Light or Dark, and the version).
 
 ## Requirements
 
@@ -39,8 +45,9 @@ cd Packages/PokeraidKit && swift test
   - `Home/`: the first screen, the tab bar.
   - `Odds/`: the Odds tab.
   - `Rankings/`: the Hands tab, the hand rankings.
+  - `Pot/`: the Pot tab (`PotView`) and a player's page (`PlayerView`).
   - `Cards/`: playing cards drawn natively (`PlayingCard`, `CardPlaceholder`) and the sheet that picks one (`CardPicker`).
   - `Settings/`: the Settings sheet and its pages.
   - `Theme/`: colors (`Theme`, `Color(light:dark:)`).
   - `AppIcon.icon`: the app icon, a placeholder spade. Edit it in Icon Composer.
-- `Packages/PokeraidKit/`: all non-UI logic, with tests: cards (`Card`), the hand rankings (`HandRanking`), the value of the best five of up to seven cards (`HandValue`), the cards of a hand by street (`Deal`, `Street`), and the odds and advice (`Odds`), worked out by dealing out the unknown cards 20,000 times. It also lists macOS as a platform so `swift test` runs on the Mac.
+- `Packages/PokeraidKit/`: all non-UI logic, with tests: cards (`Card`), the hand rankings (`HandRanking`), the value of the best five of up to seven cards (`HandValue`), the cards of a hand by street (`Deal`, `Street`), the odds and advice (`Odds`), worked out by dealing out the unknown cards 20,000 times, and a game's buy-ins, count, payout and who pays whom (`Pot`). It also lists macOS as a platform so `swift test` runs on the Mac.
